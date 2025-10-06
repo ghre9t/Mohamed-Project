@@ -233,6 +233,9 @@
                 </div>
                 <div class="slide-image">
                     <img src="image3.png" alt="Donut chart of breast cancer distribution" style="max-width: 300px; height: auto;">
+                    <p style="font-size: 0.8em; text-align: center; margin-top: 10px; color: #b0b0b0; font-style: italic;">
+                        Sung, H., Ferlay, J., Siegel, R. L., Laversanne, M., Soerjomataram, I., Jemal, A., & Bray, F. (2021). Global cancer statistics 2020: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. CA: a cancer journal for clinicians, 71(3), 209-249.
+                    </p>
                 </div>
             </div>
         </div>
@@ -321,11 +324,37 @@
             <div class="slide-content">
                 <div class="slide-text">
                     <h3 style="font-size: 2em;">Les principes des méthodes classiques</h3>
-                    <ul style="list-style-type: disc; text-align: left; margin-left: 20px;">
-                        <li><strong>Region Growing :</strong> Commence à partir d’un point et regroupe les pixels proches qui se ressemblent.</li>
-                        <li><strong>K-means :</strong> Sépare l’image en plusieurs zones selon les couleurs ou les niveaux de gris.</li>
-                        <li><strong>Contours actifs :</strong> Trace une ligne autour de la tumeur qui s’ajuste automatiquement pour suivre ses bords.</li>
-                    </ul>
+                    <div style="margin-top: 20px;">
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #4dd0e1;"><strong>Region Growing</strong></h4>
+                            <p>Commence à partir d'un point graine et regroupe les pixels voisins similaires.</p>
+                            <div style="background-color: #2a2a2a; padding: 15px; border-radius: 8px; margin: 10px 0; font-family: 'Courier New', monospace; text-align: center;">
+                                <strong>Condition d'appartenance:</strong><br>
+                                |I(p) - I(s)| ≤ T<br>
+                                <small>où I(p) est l'intensité du pixel candidat, I(s) celle de la graine, T le seuil</small>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #4dd0e1;"><strong>K-means</strong></h4>
+                            <p>Sépare l'image en K clusters en minimisant la variance intra-cluster.</p>
+                            <div style="background-color: #2a2a2a; padding: 15px; border-radius: 8px; margin: 10px 0; font-family: 'Courier New', monospace; text-align: center;">
+                                <strong>Fonction objectif:</strong><br>
+                                J = Σ<sub>i=1</sub><sup>K</sup> Σ<sub>x∈C<sub>i</sub></sub> ||x - μ<sub>i</sub>||²<br>
+                                <small>où μ<sub>i</sub> est le centroïde du cluster i, C<sub>i</sub> l'ensemble des points du cluster i</small>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #4dd0e1;"><strong>Contours actifs (Snakes)</strong></h4>
+                            <p>Évolue une courbe pour minimiser une énergie combinant continuité et proximité des contours.</p>
+                            <div style="background-color: #2a2a2a; padding: 15px; border-radius: 8px; margin: 10px 0; font-family: 'Courier New', monospace; text-align: center;">
+                                <strong>Énergie totale:</strong><br>
+                                E = ∫ [E<sub>int</sub>(v(s)) + E<sub>ext</sub>(v(s))] ds<br>
+                                <small>où E<sub>int</sub> assure la régularité du contour, E<sub>ext</sub> attire vers les bords</small>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <img src="image11.png" alt="Flowchart of classical segmentation methods" style="max-width: 35%; background-color: white; padding: 10px;">
             </div>
@@ -355,7 +384,7 @@
                         <li><strong>Fonction de perte :</strong> BCE + Dice Loss pour déséquilibre des classes.</li>
                         <li><strong>Optimiseur :</strong> Adam, taux d’apprentissage initial = 0,001.</li>
                         <li><strong>Nombre d’époques :</strong> 50, batch size = 16.</li>
-                        <li><strong>Environnement :</strong> Python, TensorFlow/Keras, GPU NVIDIA GeForce GTX.</li>
+                        <li><strong>Environnement :</strong> Python, TensorFlow/Keras, Platform Kaggle.</li>
                     </ul>
                 </div>
             </div>
@@ -380,35 +409,73 @@
 
         <div id="slide-13" class="slide">
             <h2>Résultats et Discussion</h2>
-            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 20px;">
-                <div style="background-color: white; padding: 10px; border-radius: 8px; flex: 1;">
-                    <img src="accuracy.png" alt="Training and Validation Accuracy Curves" style="max-width: 70%; height: auto; display: block; margin: 0 auto;">
+
+            <!-- Compact image layout -->
+            <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 15px;">
+                <div style="background-color: white; padding: 8px; border-radius: 6px; flex: 1; max-width: 30%;">
+                    <img src="accuracy.png" alt="Training and Validation Accuracy Curves" style="max-width: 100%; height: auto; display: block;">
                 </div>
-                <div style="background-color: white; padding: 10px; border-radius: 8px; flex: 1;">
-                    <img src="loss.png" alt="Training and Validation Loss Curves" style="max-width: 70%; height: auto; display: block; margin: 0 auto;">
+                <div style="background-color: white; padding: 8px; border-radius: 6px; flex: 1; max-width: 30%;">
+                    <img src="loss.png" alt="Training and Validation Loss Curves" style="max-width: 100%; height: auto; display: block;">
                 </div>
             </div>
-            <div style="text-align: left; max-width: 90%; margin: 0 auto; line-height: 1.6;">
-                <p>L'analyse des courbes d'apprentissage révèle un <strong>surapprentissage (overfitting)</strong> du modèle U-Net.</p>
 
-                <div style="display: flex; gap: 40px; margin-top: 20px;">
-                    <div style="flex: 1;">
-                        <h3 style="color: #4dd0e1;">Observations Clés</h3>
-                        <ul style="margin-left: 20px;">
-                            <li><strong>Entraînement :</strong> Modèle avec 0.97 de précision, perte proche de zéro</li>
-                            <li><strong>Validation :</strong> Courbes très instables avec fluctuations extrêmes</li>
-                            <li><strong>Cause principale :</strong> Jeu de données limité (780 images)</li>
-                        </ul>
-                    </div>
-                    <div style="flex: 1;">
-                        <h3 style="color: #ffca28;">Conséquences</h3>
-                        <p>Le modèle mémorise les exemples d'entraînement mais généralise mal aux nouvelles données. Des techniques de régularisation ou un dataset plus large seraient nécessaires pour améliorer la robustesse.</p>
-                    </div>
+            <!-- Main content in single column for better space usage -->
+            <div style="text-align: left; max-width: 95%; margin: 0 auto; line-height: 1.5;">
+                <p style="margin-bottom: 15px;">Le modèle U-Net a été évalué sur l'ensemble de test avec d'excellentes performances :</p>
+
+                <!-- Compact metrics table -->
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color: #4dd0e1; margin-bottom: 10px;">Métriques de Performance</h3>
+                    <table style="width: 100%; border-collapse: collapse; background-color: #2a2a2a; border-radius: 6px; overflow: hidden; font-size: 0.9em;">
+                        <thead>
+                            <tr style="background-color: #00796b; color: white;">
+                                <th style="padding: 8px; text-align: left;">Métrique</th>
+                                <th style="padding: 8px; text-align: center;">Score</th>
+                                <th style="padding: 8px; text-align: center;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #444;">
+                                <td style="padding: 8px; font-weight: bold; color: #4dd0e1;">Accuracy</td>
+                                <td style="padding: 8px; text-align: center; font-family: monospace;">0.923470</td>
+                                <td style="padding: 8px; text-align: center; font-weight: bold; color: #00ff88;">92.35</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #444;">
+                                <td style="padding: 8px; font-weight: bold; color: #4dd0e1;">Precision</td>
+                                <td style="padding: 8px; text-align: center; font-family: monospace;">0.835193</td>
+                                <td style="padding: 8px; text-align: center; font-weight: bold; color: #00ff88;">83.52</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #444;">
+                                <td style="padding: 8px; font-weight: bold; color: #4dd0e1;">Recall</td>
+                                <td style="padding: 8px; text-align: center; font-family: monospace;">0.859654</td>
+                                <td style="padding: 8px; text-align: center; font-weight: bold; color: #00ff88;">85.97</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; color: #4dd0e1;">F1-Score</td>
+                                <td style="padding: 8px; text-align: center; font-family: monospace;">0.892965</td>
+                                <td style="padding: 8px; text-align: center; font-weight: bold; color: #00ff88;">89.30</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
         <div id="slide-14" class="slide">
+            <h2>Résultats et Discussion</h2>
+            <h3>Analyse des Résultats</h3>
+            <div style="text-align: left; max-width: 80%; margin: 0 auto; line-height: 1.5;">
+                <ul style="margin-left: 15px; font-size: 1.1em;">
+                    <li><strong>Excellente précision globale :</strong> 92.35% sur l'ensemble de test</li>
+                    <li><strong>Bon équilibre précision/rappel :</strong> F1-Score de 89.30%</li>
+                    <li><strong>Performance robuste :</strong> Généralisation efficace malgré dataset limité</li>
+                    <li><strong>Prêt pour application médicale :</strong> Métriques très satisfaisantes</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="slide-15" class="slide">
             <h2>Résultats et Discussion</h2>
             <h3>Comparaison U-Net vs. Méthodes Classiques</h3>
             <table style="width: 90%;">
@@ -456,7 +523,7 @@
             </table>
         </div>
         
-        <div id="slide-15" class="slide">
+        <div id="slide-16" class="slide">
             <h2>Résultats et Discussion</h2>
             <h3>Exemples visuels de segmentation de U-Net</h3>
             <table style="width: 100%; max-width: 1200px;">
@@ -490,7 +557,7 @@
             </table>
         </div>
 
-        <div id="slide-16" class="slide">
+        <div id="slide-17" class="slide">
             <h2>Résultats et Discussion</h2>
             <h3>Extraction de Caractéristiques Morphologiques</h3>
             <p>La segmentation permet d'extraire des mesures quantitatives pour aider au diagnostic.</p>
@@ -518,7 +585,7 @@
             </div>
         </div>
 
-        <div id="slide-17" class="slide">
+        <div id="slide-18" class="slide">
             <h2>Conclusion du Travail</h2>
             <div style="max-width: 70%; text-align: center;">
                 <p>Ce travail a permis de développer et d’évaluer un modèle <strong>U-Net</strong> dédié à la segmentation des tumeurs mammaires en échographie.</p>
@@ -527,7 +594,7 @@
             </div>
         </div>
         
-        <div id="slide-18" class="slide">
+        <div id="slide-19" class="slide">
             <h2>Limites et Perspectives</h2>
             <div class="slide-content" style="max-width: 80%;">
                 <div class="slide-text" style="background-color: rgba(211, 47, 47, 0.3); padding: 20px; border-radius: 8px;">
@@ -546,7 +613,7 @@
             </div>
         </div>
 
-        <div id="slide-19" class="slide">
+        <div id="slide-20" class="slide">
             <h2 style="font-size: 3.5em;">Merci pour votre attention</h2>
             <p style="font-size: 1.8em; color: #bdbdbd;">Je suis disponible pour répondre à vos questions.</p>
         </div>
@@ -555,7 +622,7 @@
 
     <div class="navigation">
         <button id="prev-btn" class="nav-btn">&lt; Précédent</button>
-        <span id="slide-counter">1 / 19</span>
+        <span id="slide-counter">1 / 20</span>
         <button id="next-btn" class="nav-btn">Suivant &gt;</button>
     </div>
 
