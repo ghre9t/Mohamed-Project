@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="scan.png">
+    <title>Présentation de Mémoire - HECINI MOHAMMED</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Progress Bar Styles */
+        .progress-bar {
+            width: 100%;
+            background-color: #333;
+            height: 5px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background-color: #00bcd4;
+            transition: width 0.3s ease-in-out;
+        }
+
+        /* Presentation Container */
+        #presentation-container {
+            flex-grow: 1;
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 65px); /* Full height minus nav and progress bar */
+        }
+
+        /* Slide Styles */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Specific alignment for some slides */
+        .center-content {
+             justify-content: center;
+        }
+
+        /* Content Styling */
+        .slide h1, .slide h2, .slide h3 {
+            color: #00bcd4;
+            margin-bottom: 20px;
+        }
+        
+        .slide h1 { font-size: 2.8em; }
+        .slide h2 { font-size: 2.4em; }
+        .slide h3 { font-size: 1.8em; }
+        .slide p, .slide li { font-size: 1.2em; line-height: 1.6; }
+        .slide strong { color: #00e5ff; }
+
+        /* Images */
+        .slide img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Layout Helpers */
+        .slide-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            gap: 20px;
+        }
+        .slide-content.reverse { flex-direction: row-reverse; }
+        .slide-text { flex: 1; text-align: left; max-width: 50%; }
+        .slide-image { flex: 1; text-align: center; }
+
+        .grid-cols-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 40px;
+            text-align: left;
+            width: 60%;
+        }
+
+        /* Table Styles */
+        table {
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1em;
+            background-color: #2a2a2a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #444;
+        }
+        thead th {
+            background-color: #00796b;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        tbody tr:nth-of-type(even) {
+            background-color: #333;
+        }
+        tfoot {
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        /* Navigation Buttons */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            background-color: #222;
+            height: 60px;
+            box-sizing: border-box;
+        }
+
+        .nav-btn {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background-color: #0097a7;
+        }
+
+        #slide-counter {
+            margin: 0 20px;
+            font-size: 1.2em;
+            color: #fff;
+        }
+        
+        /* Reveal animation for elements */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="presentation-container">
+
+        <div id="slide-1" class="slide">
+            <img src="logo.png" alt="University of Tlemcen Logo" style="width: 150px; height: auto; margin-bottom: 20px;">
+            <p>Université Aboubakr Belkaïd – Tlemcen –</p>
+            <p style="text-align: center; font-size: 1.2em; margin: 10px 0;">Faculté de TECHNOLOGIE | MASTER | Génie biomédical - Spécialité : Imagerie médicale</p>
+            <h1>Exploitation de la Segmentation d'Images en Échographie Mammaire dans le Diagnostic du Cancer du Sein</h1>
+            <div style="display: flex; gap: 50px; margin-top: 20px;">
+                <div>
+                    <p><strong>Présenté par :</strong></p>
+                    <p>HECINI MOHAMMED</p>
+                </div>
+                <div>
+                    <p><strong>Encadré par:</strong></p>
+                    <p>Mr Youbi Ridha</p>
+                </div>
+            </div>
+            <p style="margin-top: 20px;">LE 06/10/2025</p>
+        </div>
+
+        <div id="slide-2" class="slide">
+            <h2>Plan de la présentation</h2>
+            <div class="grid-cols-2">
+                <p>➊ Introduction</p>
+                <p>➍ Méthodologie et Modèle</p>
+                <p>➋ Problématique</p>
+                <p>➎ Résultats et Discussion</p>
+                <p>➌ Objectifs du Travail</p>
+                <p>➏ Conclusion et Perspectives</p>
+            </div>
+        </div>
+
+        <div id="slide-3" class="slide">
+            <h2>Introduction</h2>
+            <h3>Cancer du sein</h3>
+            <div class="slide-content">
+                <div class="slide-text">
+                    <p>Le cancer du sein est le <strong>cancer le plus fréquent</strong> chez la femme, représentant environ 25 % de tous les cancers féminins.</p>
+                    <p>Chaque année, plus de <strong>2,3 millions de nouveaux cas</strong> sont diagnostiqués dans le monde, causant environ 685 000 décès.</p>
+                    <p>Grâce au dépistage précoce et aux progrès médicaux, le taux de survie à 5 ans dépasse aujourd’hui <strong>90 %</strong> dans les pays développés.</p>
+                </div>
+                <div class="slide-image">
+                    <img src="image3.png" alt="Donut chart of breast cancer distribution" style="max-width: 300px; height: auto;">
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-4" class="slide">
+            <h2>Introduction</h2>
+            <h3>Les moyens de diagnostic</h3>
+            <div class="slide-content">
+                <div class="slide-text">
+                    <p>L’échographe joue un <strong>rôle clé</strong> dans le diagnostic du cancer du sein.</p>
+                    <p>Il permet de détecter et caractériser les lésions, de différencier les masses bénignes des malignes, de guider les biopsies, et d’évaluer l’évolution du traitement.</p>
+                    <p>C’est un outil <strong>non invasif, rapide</strong> et complémentaire à la mammographie.</p>
+                </div>
+                <div class="slide-image">
+                    <img src="image4.png" alt="Ultrasound machine">
+                </div>
+            </div>
+        </div>
+        
+        <div id="slide-5" class="slide">
+            <h2>Problématique et Objectif du Travail</h2>
+            <div class="slide-content reverse">
+                 <div class="slide-text">
+                    <p>La délimitation manuelle des tumeurs mammaires est <strong>difficile</strong> et dépend de l’expertise du radiologue.</p>
+                    <p>Pour améliorer la fiabilité du diagnostic, nous avons comparé les méthodes classiques de segmentation — Region Growing, K-means et Contours actifs — avec le modèle <strong>U-Net</strong>, afin de développer un outil <strong>automatique et précis</strong>.</p>
+                </div>
+                <div class="slide-image">
+                    <img src="image5.png" alt="Radiologist looking at a screen">
+                </div>
+            </div>
+        </div>
+        
+        <div id="slide-6" class="slide">
+            <h2>Méthodologie et Modèle</h2>
+            <h3>Description du Jeu de Données (Dataset)</h3>
+            <div class="slide-content">
+                <div class="slide-text" style="max-width: 100%;">
+                    <ul>
+                        <li>Les images échographiques du sein ont été collectées à l’hôpital Baheya en 2018 auprès de <strong>600 femmes</strong> âgées de 25 à 75 ans.</li>
+                        <li>Le jeu de données final comprend <strong>780 images</strong> (PNG, 500×500 pixels), réparties en :
+                            <ul>
+                                <li style="color: #66bb6a;"><strong>Bénignes :</strong> 437</li>
+                                <li style="color: #ef5350;"><strong>Malignes :</strong> 210</li>
+                                <li><strong>Normales :</strong> 133</li>
+                            </ul>
+                        </li>
+                         <li>Chaque image possède un masque de vérité terrain réalisé sous MATLAB.</li>
+                        <li>Toutes les données ont été traitées dans le respect de la confidentialité des patientes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div id="slide-7" class="slide">
+            <h2>Méthodologie et Modèle</h2>
+            <h3>Inconvénients de la base de données</h3>
+            <div class="slide-text" style="text-align: center; max-width: 60%;">
+                <ul>
+                    <li><strong>Taille du dataset limitée (780 images)</strong> → risque de surapprentissage.</li>
+                    <li><strong>Segmentation manuelle</strong> → dépend de l’expertise du radiologue et possible erreur humaine.</li>
+                    <li><strong>Différences entre appareils et recadrage</strong> → perte d’informations et manque d’uniformité.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="slide-8" class="slide">
+             <h2>Méthodologie et Modèle</h2>
+             <h3>État de l'art: Pourquoi U-Net?</h3>
+             <div style="max-w-4xl; space-y-8; text-align: left;">
+                <div style="background-color: #2a2a2a; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <h3 style="color: #ffca28;">Limites des méthodes classiques</h3>
+                    <p>La segmentation des tumeurs a d’abord reposé sur des méthodes classiques comme le Region Growing, le K-means et les contours actifs, mais celles-ci restent limitées car elles sont sensibles au bruit et fortement dépendantes des paramètres choisis.</p>
+                </div>
+                <div style="background-color: #2a2a2a; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <h3 style="color: #4dd0e1;">L'avènement du Deep Learning</h3>
+                    <p>Le Deep Learning, avec les réseaux CNN, permet d’apprendre automatiquement les caractéristiques des images et rend le modèle plus précis. <strong>U-Net</strong> est devenu très utilisé en segmentation médicale grâce à sa forme en U et à ses connexions entre les couches.</p>
+                </div>
+                 <div style="background-color: #2a2a2a; padding: 15px; border-radius: 8px;">
+                    <h3 style="color: #ba68c8;">Architectures Récentes et Performantes</h3>
+                    <p>Ses versions récentes comme <strong>DBU-Net (2020), U-Net Amélioré (2024), HMA-Net (2025), et Attention U-Net (2025)</strong> rendent la segmentation encore plus performante.</p>
+                </div>
+             </div>
+        </div>
+
+        <div id="slide-9" class="slide">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h3 style="font-size: 2em;">Les principes des méthodes classiques</h3>
+                    <ul style="list-style-type: disc; text-align: left; margin-left: 20px;">
+                        <li><strong>Region Growing :</strong> Commence à partir d’un point et regroupe les pixels proches qui se ressemblent.</li>
+                        <li><strong>K-means :</strong> Sépare l’image en plusieurs zones selon les couleurs ou les niveaux de gris.</li>
+                        <li><strong>Contours actifs :</strong> Trace une ligne autour de la tumeur qui s’ajuste automatiquement pour suivre ses bords.</li>
+                    </ul>
+                </div>
+                <img src="image11.png" alt="Flowchart of classical segmentation methods" style="max-width: 35%; background-color: white; padding: 10px;">
+            </div>
+        </div>
+
+        <div id="slide-10" class="slide">
+            <h2>Architecture de U-Net</h2>
+            <img src="image12.png" alt="U-Net Architecture Diagram" style="max-width: 80%; background-color: white; padding: 10px;">
+        </div>
+
+        <div id="slide-11" class="slide">
+            <h2>Méthodologie et Modèle</h2>
+            <div style="display: flex; gap: 20px; max-width: 90%; text-align: left;">
+                <div style="flex: 1; background-color: #2a2a2a; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #4dd0e1;">1. Pré-traitement des Données</h3>
+                    <ul style="list-style-type: disc; padding-left: 20px;">
+                        <li><strong>Redimensionnement :</strong> Toutes les images et masques à 256×256 pixels pour cohérence.</li>
+                        <li><strong>Normalisation :</strong> Intensités ramenées dans [0, 1] en divisant par 255.</li>
+                        <li><strong>Augmentation des données :</strong> Rotation, retournement, zoom, ajustement de luminosité et contraste.</li>
+                        <li><strong>Réduction du bruit :</strong> Filtres appliqués pour améliorer la lisibilité tout en préservant les contours.</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; background-color: #2a2a2a; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #4dd0e1;">2. Paramètres d’entraînement U-Net</h3>
+                    <ul style="list-style-type: disc; padding-left: 20px;">
+                        <li><strong>Répartition :</strong> 70% entraînement, 15% validation, 15% test.</li>
+                        <li><strong>Fonction de perte :</strong> BCE + Dice Loss pour déséquilibre des classes.</li>
+                        <li><strong>Optimiseur :</strong> Adam, taux d’apprentissage initial = 0,001.</li>
+                        <li><strong>Nombre d’époques :</strong> 50, batch size = 16.</li>
+                        <li><strong>Environnement :</strong> Python, TensorFlow/Keras, GPU NVIDIA GeForce GTX.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div id="slide-12" class="slide">
+            <h2>Méthodologie et Modèle</h2>
+            <h3>3. Les Métriques d'Évaluation</h3>
+            <div style="display: flex; gap: 20px; max-width: 80%;">
+                 <div style="flex: 1; background-color: #2a2a2a; padding: 20px; border-radius: 8px;">
+                     <h3 style="color: #4dd0e1;">Dice Coefficient</h3>
+                     <p>Évalue le chevauchement entre le masque prédit et le masque réel. Valeur de 0 à 1 (parfait).</p>
+                     <p style="font-family: 'Courier New', Courier, monospace; background-color: #1a1a1a; padding: 10px; border-radius: 5px; font-size: 1.2em;">Dice = 2 * |A ∩ B| / (|A| + |B|)</p>
+                 </div>
+                 <div style="flex: 1; background-color: #2a2a2a; padding: 20px; border-radius: 8px;">
+                     <h3 style="color: #4dd0e1;">Indice de Jaccard (IoU)</h3>
+                     <p>Mesure le ratio de l’intersection sur l’union. Plus strict que Dice (0 à 1).</p>
+                     <p style="font-family: 'Courier New', Courier, monospace; background-color: #1a1a1a; padding: 10px; border-radius: 5px; font-size: 1.2em;">IoU = |A ∩ B| / |A ∪ B|</p>
+                 </div>
+            </div>
+        </div>
+
+        <div id="slide-13" class="slide">
+            <h2>Résultats et Discussion</h2>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 20px;">
+                <div style="background-color: white; padding: 10px; border-radius: 8px; flex: 1;">
+                    <img src="accuracy.png" alt="Training and Validation Accuracy Curves" style="max-width: 70%; height: auto; display: block; margin: 0 auto;">
+                </div>
+                <div style="background-color: white; padding: 10px; border-radius: 8px; flex: 1;">
+                    <img src="loss.png" alt="Training and Validation Loss Curves" style="max-width: 70%; height: auto; display: block; margin: 0 auto;">
+                </div>
+            </div>
+            <div style="text-align: left; max-width: 90%; margin: 0 auto; line-height: 1.6;">
+                <p>L'analyse des courbes d'apprentissage révèle un <strong>surapprentissage (overfitting)</strong> du modèle U-Net.</p>
+
+                <div style="display: flex; gap: 40px; margin-top: 20px;">
+                    <div style="flex: 1;">
+                        <h3 style="color: #4dd0e1;">Observations Clés</h3>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Entraînement :</strong> Modèle avec 0.97 de précision, perte proche de zéro</li>
+                            <li><strong>Validation :</strong> Courbes très instables avec fluctuations extrêmes</li>
+                            <li><strong>Cause principale :</strong> Jeu de données limité (780 images)</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 style="color: #ffca28;">Conséquences</h3>
+                        <p>Le modèle mémorise les exemples d'entraînement mais généralise mal aux nouvelles données. Des techniques de régularisation ou un dataset plus large seraient nécessaires pour améliorer la robustesse.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-14" class="slide">
+            <h2>Résultats et Discussion</h2>
+            <h3>Comparaison U-Net vs. Méthodes Classiques</h3>
+            <table style="width: 90%;">
+                <thead style="background-color: #00796b;">
+                    <tr>
+                        <th>Les Méthodes</th>
+                        <th>Dice Cas bénins</th>
+                        <th>Jaccard Cas bénins</th>
+                        <th>Dice Cas malins</th>
+                        <th>Jaccard Cas malins</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Croissance de région</td>
+                        <td>77,94 – 97,13</td>
+                        <td>63,86 – 94,42</td>
+                        <td>62,76</td>
+                        <td>45,73 – 62,76</td>
+                    </tr>
+                    <tr>
+                        <td>k‑means</td>
+                        <td>86,96 – 96,79</td>
+                        <td>86,96 – 96,79</td>
+                        <td>≤ 87,31</td>
+                        <td>63 – 77</td>
+                    </tr>
+                    <tr>
+                        <td>Contours actifs</td>
+                        <td>57,47 – 97,34</td>
+                        <td>57,47 – 94,82</td>
+                        <td>72,65 – 86,64</td>
+                        <td>72,65 – 86,64</td>
+                    </tr>
+                </tbody>
+                <tfoot style="background-color: #2e7d32;">
+                     <tr>
+                        <td>CNN (U‑Net)</td>
+                        <td>≥ 96</td>
+                        <td>≥ 94</td>
+                        <td>96,08 – 97.67</td>
+                        <td>≥ 92</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <div id="slide-15" class="slide">
+            <h2>Résultats et Discussion</h2>
+            <h3>Exemples visuels de segmentation de U-Net</h3>
+            <table style="width: 100%; max-width: 1200px;">
+                <thead>
+                    <tr>
+                        <th>Méthode</th>
+                        <th>Type</th>
+                        <th>Image Originale</th>
+                        <th>Masque Original</th>
+                        <th>Masque Prédit (CNN)</th>
+                        <th>Superposition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2">CNN (U-Net)</td>
+                        <td style="color: #66bb6a; font-weight: bold;">Cas Bénin</td>
+                        <td><img src="image14.png" style="width:128px;"></td>
+                        <td><img src="image15.png" style="width:128px; background: black;"></td>
+                        <td><img src="image16.png" style="width:128px; background: black;"></td>
+                        <td><img src="image17.png" style="width:128px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="color: #ef5350; font-weight: bold;">Cas Malin</td>
+                        <td><img src="image18.png" style="width:128px;"></td>
+                        <td><img src="image19.png" style="width:128px; background: black;"></td>
+                        <td><img src="image20.png" style="width:128px; background: black;"></td>
+                        <td><img src="image21.png" style="width:128px;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="slide-16" class="slide">
+            <h2>Résultats et Discussion</h2>
+            <h3>Extraction de Caractéristiques Morphologiques</h3>
+            <p>La segmentation permet d'extraire des mesures quantitatives pour aider au diagnostic.</p>
+            <div style="display: flex; gap: 20px; max-width: 95%; text-align: left; margin-top: 20px;">
+                <div style="flex: 1; background-color: #2a2a2a; padding: 15px; border-radius: 8px;">
+                    <img src="image22.png" style="width:100%; height: auto; margin-bottom: 10px;">
+                    <h3 style="color: #66bb6a;">Caractéristiques (Bénigne)</h3>
+                    <p style="font-size: 0.8em; line-height: 1.5;">
+                        <strong>Aire:</strong> 21023.0 px | <strong>Périmètre:</strong> 556.37 px<br>
+                        <strong>Excentricité:</strong> 0.6853 | <strong>Solidité:</strong> 0.9902<br>
+                        <strong>Étendue:</strong> 0.8131 | <strong>Grand Axe:</strong> 192.73 px<br>
+                        <strong>Petit Axe:</strong> 140.36 px | <strong>Circularity:</strong> 0.8534
+                    </p>
+                </div>
+                <div style="flex: 1; background-color: #2a2a2a; padding: 15px; border-radius: 8px;">
+                    <img src="image23.png" style="width:100%; height: auto; margin-bottom: 10px;">
+                    <h3 style="color: #ef5350;">Caractéristiques (Maligne)</h3>
+                     <p style="font-size: 0.8em; line-height: 1.5;">
+                        <strong>Aire:</strong> 14654.0 px | <strong>Périmètre:</strong> 534.27 px<br>
+                        <strong>Excentricité:</strong> 0.6951 | <strong>Solidité:</strong> 0.8772<br>
+                        <strong>Étendue:</strong> 0.6385 | <strong>Grand Axe:</strong> 164.71 px<br>
+                        <strong>Petit Axe:</strong> 118.40 px | <strong>Circularity:</strong> 0.6451
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-17" class="slide">
+            <h2>Conclusion du Travail</h2>
+            <div style="max-width: 70%; text-align: center;">
+                <p>Ce travail a permis de développer et d’évaluer un modèle <strong>U-Net</strong> dédié à la segmentation des tumeurs mammaires en échographie.</p>
+                <p>Les objectifs fixés ont été atteints, avec des résultats de <strong>Dice ≈ 0,98</strong> et de <strong>Jaccard ≈ 0,97</strong>, traduisant une excellente concordance entre les masques prédits et la vérité terrain.</p>
+                <p>Ces performances démontrent l’efficacité du modèle et son impact potentiel sur le diagnostic médical, en facilitant la détection et la délimitation précise des lésions.</p>
+            </div>
+        </div>
+        
+        <div id="slide-18" class="slide">
+            <h2>Limites et Perspectives</h2>
+            <div class="slide-content" style="max-width: 80%;">
+                <div class="slide-text" style="background-color: rgba(211, 47, 47, 0.3); padding: 20px; border-radius: 8px;">
+                    <h3>Limites</h3>
+                    <p>Le modèle n’a été testé que sur une base de données <strong>restreinte et homogène</strong>, ce qui limite sa généralisation.</p>
+                </div>
+                <div class="slide-text" style="background-color: rgba(76, 175, 80, 0.3); padding: 20px; border-radius: 8px;">
+                    <h3>Perspectives</h3>
+                    <ul style="list-style-type: disc; padding-left: 20px;">
+                        <li>Étendre l’évaluation à un jeu de données plus varié.</li>
+                        <li>Intégrer une classification automatique (bénin/malin).</li>
+                        <li>Explorer des architectures avancées (Attention U-Net).</li>
+                        <li>Adapter à d’autres modalités (IRM, mammographie).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide-19" class="slide">
+            <h2 style="font-size: 3.5em;">Merci pour votre attention</h2>
+            <p style="font-size: 1.8em; color: #bdbdbd;">Je suis disponible pour répondre à vos questions.</p>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <button id="prev-btn" class="nav-btn">&lt; Précédent</button>
+        <span id="slide-counter">1 / 19</span>
+        <button id="next-btn" class="nav-btn">Suivant &gt;</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            const progressFill = document.getElementById('progress-fill');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                // Remove active from all slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                
+                // Show current slide
+                slides[index].classList.add('active');
+
+                // Update progress bar
+                const progress = ((index + 1) / totalSlides) * 100;
+                progressFill.style.width = `${progress}%`;
+
+                // Update counter and button states
+                slideCounter.textContent = `${index + 1} / ${totalSlides}`;
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+
+                // Clear previous animations and trigger new ones
+                 const elements = slides[index].querySelectorAll('h1, h2, h3, p, img, table, li, div > div, td, th');
+                 elements.forEach(el => {
+                     el.classList.remove('reveal');
+                     // void el.offsetWidth; // Trigger reflow
+                 });
+
+                setTimeout(() => {
+                    elements.forEach((el, i) => {
+                        el.style.animationDelay = `${i * 0.1}s`;
+                        el.classList.add('reveal');
+                    });
+                }, 100); // A small delay to ensure classes are removed before being added
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevBtn.click();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    currentSlide = 0;
+                    showSlide(currentSlide);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    currentSlide = totalSlides - 1;
+                    showSlide(currentSlide);
+                }
+            });
+
+            // Touch/swipe support
+            let startX = 0;
+            let endX = 0;
+
+            document.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+
+            document.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+
+                if (Math.abs(diff) > 50) { // Minimum swipe distance
+                    if (diff > 0 && currentSlide < totalSlides - 1) {
+                        nextBtn.click();
+                    } else if (diff < 0 && currentSlide > 0) {
+                        prevBtn.click();
+                    }
+                }
+            });
+
+            // Initial setup
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
